@@ -69,6 +69,18 @@ After writing, it checks the role, assistant, voice_interaction_service and live
 
 To roll back, select the original assistant in Settings, revoke Shizuku access and uninstall AI Toggle. Uninstalling alone does not restore the role. Disable wireless debugging and remove pairing if no longer needed.
 
+## Installation effects and restoring Super XiaoAI
+
+Installing AI Toggle adds a launcher icon. Granting Shizuku access gives it broad shell privileges. Neither step changes the default assistant or power shortcut. Each subsequent tap requests a switch between ChatGPT and Muse only. If Super XiaoAI is the default, the authorized switcher reports that the current assistant is neither Muse nor ChatGPT and makes no change. To start switching, first select one of the two manually.
+
+All switchers share the same Android assistant role. Avoid running multiple switchers or changing Settings at the same time. Restart Shizuku after reboot. AI Toggle does not read screen contents or record audio. Check the invoked assistant’s own microphone and context permissions separately.
+
+1. Select Super XiaoAI in the system default digital assistant settings or Xiaomi’s voice assistant settings. Menu names vary by ROM.
+2. If you separately changed the HyperOS power-button shortcut, restore its previous action in gesture shortcuts. Before changing it, record the output of `adb shell settings --user 0 get system long_press_power_key`. Only on the tested phone, the known original command was `adb shell settings --user 0 put system long_press_power_key launch_voice_assistant`. On other devices restore your own saved value. Do not copy this value across devices or overwrite global settings.
+3. Restore any app-specific background pop-up permissions you changed to their previous values. Revoking Shizuku access or uninstalling AI Toggle does not undo system settings.
+
+On the tested Civi 5 Pro, Jimmy could still invoke Super XiaoAI by long-pressing the bottom edge of the screen and using its wake word both while locked and during normal unlocked use. This observation covers only those entry points on that build.
+
 ## Build from source
 
 Tested with macOS Bash, JDK 21 (Temurin 21.0.8), SDK Platform 35 rev 2, Build Tools 35.0.0, curl, zip, unzip and shasum. Set ANDROID_HOME to the SDK root or supply BUILD_TOOLS and ANDROID_JAR as absolute paths.

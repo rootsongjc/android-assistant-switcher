@@ -66,6 +66,18 @@ flowchart TD
 
 恢复时在系统默认数字助理中手动选回原应用，再撤销 Shizuku 授权并卸载本工具。卸载不会自动还原角色。如不再需要无线调试，可关闭并移除配对。
 
+## 安装影响与恢复超级小爱
+
+安装 AI Toggle 会增加桌面图标。授予 Shizuku 权限后，应用可使用广泛的 shell 能力。这两步都不会更改默认助理或电源键。授权后再次点击才会请求切换，且仅在 ChatGPT 和 Muse 之间切换。若当前默认助理是超级小爱，应用会提示「当前助理不是 Muse 或 ChatGPT，未切换」，不会写入。要开始双向切换，请先手动选中其中一款。
+
+不同切换工具共用系统默认助理角色，请避免同时操作多个工具或修改系统设置。重启后需重新启动 Shizuku。AI Toggle 不读取屏幕内容，也不录音。请另行检查被唤起助理自身的麦克风和上下文访问权限。
+
+1. 在系统「默认数字助理」或小米「语音助手」设置页选回超级小爱。菜单名称可能因系统版本而异。
+2. 如果单独改过 HyperOS 电源键，请在系统快捷手势中恢复原动作。修改前可用 `adb shell settings --user 0 get system long_press_power_key` 记录原值。仅这台实测手机已知原值对应的恢复命令是 `adb shell settings --user 0 put system long_press_power_key launch_voice_assistant`。其他设备请按各自备份恢复，勿照搬或覆盖全局设置。
+3. 如果改过应用的后台弹窗权限，请逐个恢复原值。撤销 Shizuku 授权或卸载 AI Toggle 都不会自动还原系统配置。
+
+Jimmy 在这台 Civi 5 Pro 上实测，长按屏幕底部边缘仍可唤起超级小爱，锁屏和日常解锁使用时唤醒词均可用。该结果仅覆盖这台手机当前系统上的上述入口，其他版本和功能未验证。
+
 ## 从源码构建
 
 在 macOS Bash 环境使用 JDK 21（验证版本 Temurin 21.0.8）、Android SDK Platform 35 rev 2、Build Tools 35.0.0、curl、zip、unzip 和 shasum。设置 ANDROID_HOME 指向 SDK 根目录，也可分别设置 BUILD_TOOLS 和 ANDROID_JAR。目录路径请使用绝对路径。
