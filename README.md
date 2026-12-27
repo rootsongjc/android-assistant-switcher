@@ -6,9 +6,11 @@ Switch the default Android digital assistant between ChatGPT and Muse from a hom
 
 ## Download
 
-[v1.1-rc2 prerelease](https://github.com/rootsongjc/android-assistant-switcher/releases/tag/v1.1-rc2) · [APK](https://github.com/rootsongjc/android-assistant-switcher/releases/download/v1.1-rc2/AI-Toggle-1.1-rc2.apk) · [SHA256SUMS](https://github.com/rootsongjc/android-assistant-switcher/releases/download/v1.1-rc2/SHA256SUMS)
+[v1.1.0](https://github.com/rootsongjc/android-assistant-switcher/releases/tag/v1.1.0) · [APK](https://github.com/rootsongjc/android-assistant-switcher/releases/download/v1.1.0/Android-Assistant-Switcher-1.1.0.apk) · [SHA256SUMS](https://github.com/rootsongjc/android-assistant-switcher/releases/download/v1.1.0/SHA256SUMS)
 
-The installed app appears as **AI Toggle RC2**. [Verify the APK before installing](docs/guide.md#verify-the-apk). RC2 installs separately from RC1 and requires its own Shizuku authorization.
+The launcher shows **Assistant Switcher** (**助理切换** in Simplified Chinese for China). [Verify the APK](docs/guide.md#verify-the-apk). RC2 users can install over the existing app. RC1 users must install separately and grant Shizuku access again.
+
+APK SHA-256 `d10ad6ff7d11148d83203bebc1eb94fdd7ef244ca02412de581a8796d9986879`
 
 ## Requirements
 
@@ -16,7 +18,7 @@ The installed app appears as **AI Toggle RC2**. [Verify the APK before installin
 - Both ChatGPT (`com.openai.chatgpt`) and Muse (`com.facebook.aura`) from trusted sources. Their signing certificates and voice services must match the [supported builds](docs/guide.md#supported-assistant-builds).
 - [Shizuku](https://shizuku.rikka.app/guide/setup/) running as Android shell (UID 2000) via wireless debugging. Root mode is unsupported. Shizuku authorization grants broad shell privileges. Authorize only a verified build and revoke access in Shizuku when you no longer need it.
 
-Device testing covered switching in both directions and simulated power-button long presses on a Chinese Xiaomi Civi 5 Pro (HyperOS OS4.0.3.0.XOICNXM, Android 17). Other devices and ROMs remain unverified.
+Version 1.1.0 has not been tested on a device. RC2 device testing covered switching in both directions and simulated power-button long presses on a Chinese Xiaomi Civi 5 Pro (HyperOS OS4.0.3.0.XOICNXM, Android 17). Other devices and ROMs remain unverified.
 
 ## Quick start
 

@@ -18,7 +18,7 @@ public final class Main extends Activity implements ServiceConnection {
     private boolean started;
     private final Shizuku.OnBinderReceivedListener ready=this::start;
     private final Shizuku.OnRequestPermissionResultListener result=(id,grant)->{
-        if(id==7) done(grant==0?"已授权，请再点图标切换":"请在 Shizuku 的已授权应用中允许AI Toggle RC2");
+        if(id==7) done(grant==0?"已授权，请再点图标切换":"请在 Shizuku 的已授权应用中允许 Android Assistant Switcher");
     };
 
     @Override protected void onCreate(Bundle state){
@@ -45,7 +45,7 @@ public final class Main extends Activity implements ServiceConnection {
             if(Shizuku.getUid()!=2000){ done("请用无线调试启动 Shizuku"); return; }
             handler.postDelayed(()->done("等待超时，请检查 Shizuku 和当前数字助理"),26000);
             args=new Shizuku.UserServiceArgs(new ComponentName(this,Worker.class))
-                .daemon(false).processNameSuffix("toggle").version(3);
+                .daemon(false).processNameSuffix("toggle").version(4);
             Shizuku.bindUserService(args,this);
         } catch(Exception e){ done("请检查 Shizuku 是否已启动并授权"); }
     }

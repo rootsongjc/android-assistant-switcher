@@ -30,4 +30,4 @@ mkdir "$out/assets"
 cp THIRD_PARTY_LICENSES "$out/assets/"
 (cd "$out" && zip -q app.apk classes.dex assets/THIRD_PARTY_LICENSES)
 "$b/zipalign" -f 4 "$out/app.apk" "$out/aligned.apk"
-mv "$out/aligned.apk" AI-Toggle-unsigned.apk
+mv "$out/aligned.apk" Android-Assistant-Switcher-unsigned.apk

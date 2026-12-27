@@ -6,9 +6,11 @@
 
 ## 下载
 
-[v1.1-rc2 预发布版](https://github.com/rootsongjc/android-assistant-switcher/releases/tag/v1.1-rc2) · [APK](https://github.com/rootsongjc/android-assistant-switcher/releases/download/v1.1-rc2/AI-Toggle-1.1-rc2.apk) · [SHA256SUMS](https://github.com/rootsongjc/android-assistant-switcher/releases/download/v1.1-rc2/SHA256SUMS)
+[v1.1.0](https://github.com/rootsongjc/android-assistant-switcher/releases/tag/v1.1.0) · [APK](https://github.com/rootsongjc/android-assistant-switcher/releases/download/v1.1.0/Android-Assistant-Switcher-1.1.0.apk) · [SHA256SUMS](https://github.com/rootsongjc/android-assistant-switcher/releases/download/v1.1.0/SHA256SUMS)
 
-安装后显示为 **AI Toggle RC2**。[安装前校验 APK](docs/guide.zh-CN.md#校验-apk)。RC2 与 RC1 分开安装，需要单独授予 Shizuku 权限。
+桌面短名为 **助理切换**（中国大陆简体中文）或 **Assistant Switcher**（默认）。[安装前校验 APK](docs/guide.zh-CN.md#校验-apk)。RC2 用户可覆盖安装，RC1 用户需另装并重新授权 Shizuku。
+
+APK SHA-256 `d10ad6ff7d11148d83203bebc1eb94fdd7ef244ca02412de581a8796d9986879`
 
 ## 使用条件
 
@@ -16,7 +18,7 @@
 - 从可信来源安装 ChatGPT（`com.openai.chatgpt`）和 Muse（`com.facebook.aura`）。两款应用的签名证书和语音服务均须符合[受支持的版本](docs/guide.zh-CN.md#受支持的助理版本)。
 - 通过无线调试以 Android shell（UID 2000）身份启动 [Shizuku](https://shizuku.rikka.app/zh-hans/guide/setup/)。不支持 root 模式。Shizuku 授权提供广泛的 shell 权限，只向已校验的版本授权，不再使用时可在 Shizuku 中撤权。
 
-实机验证覆盖国行 Xiaomi Civi 5 Pro（HyperOS OS4.0.3.0.XOICNXM、Android 17）的双向切换及模拟长按电源键。其他设备和 ROM 尚未验证。
+1.1.0 尚未上机。RC2 实机验证覆盖国行 Xiaomi Civi 5 Pro（HyperOS OS4.0.3.0.XOICNXM、Android 17）的双向切换及模拟长按电源键。其他设备和 ROM 尚未验证。
 
 ## 快速操作
 

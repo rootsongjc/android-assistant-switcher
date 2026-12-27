@@ -4,15 +4,15 @@
 
 ## 校验 APK
 
-RC2 使用新包名 `io.jimmysong.aitoggle`，可与 [RC1](https://github.com/rootsongjc/android-assistant-switcher/releases/tag/v1.1-rc1)（`io.github.rootsongjc.aitoggle`）并存，不能覆盖升级。请单独为 RC2 重新授予 Shizuku 权限。两版修改同一个系统角色。
+1.1.0 沿用 [RC2](https://github.com/rootsongjc/android-assistant-switcher/releases/tag/v1.1-rc2) 的包名 `io.jimmysong.aitoggle` 和签名，版本码从 3 增至 4。静态核验符合覆盖升级条件，未实际升级。[RC1](https://github.com/rootsongjc/android-assistant-switcher/releases/tag/v1.1-rc1) 包名不同，需另装 1.1.0 并单独授权 Shizuku。两版共用系统助理角色。
 
-APK SHA-256 `a113d7d8c143d28e54fee2b6230eb0ef888d362e26a7322d97fcfdfed4895fd7`
+APK SHA-256 `d10ad6ff7d11148d83203bebc1eb94fdd7ef244ca02412de581a8796d9986879`
 
-这是预发布版。把 APK 和校验文件放在同一目录，使用 Android SDK Build Tools 中的 apksigner 校验。仅在摘要和签名验证通过且签名证书 SHA-256 与下方指纹一致时安装。
+把 APK 和校验文件放在同一目录，使用 Android SDK Build Tools 中的 apksigner 校验。仅在摘要和签名验证通过且签名证书 SHA-256 与下方指纹一致时安装。
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-apksigner verify --verbose --print-certs AI-Toggle-1.1-rc2.apk
+apksigner verify --verbose --print-certs Android-Assistant-Switcher-1.1.0.apk
 ```
 
 `6cd818ff67f834354160ad2de76c768594e6d8a35817114b68b183658457965f`
@@ -80,7 +80,7 @@ flowchart TD
 
 ## 实机验证范围
 
-在 README 所列设备上，通过 ADB 的 MAIN / LAUNCHER 入口完成 Muse → ChatGPT → Muse，每次均核对角色、两项设置及服务绑定。模拟长按电源键打开了两款助理的语音面板。自动化验证未覆盖提示文字、实体按键、手点图标或重启行为。在同一设备上，从屏幕底部边缘长按仍可唤起超级小爱，锁屏和解锁时均可使用唤醒词。超级小爱的电源键唤醒开关是否改变默认助理角色、关闭后是否恢复第三方映射，均未验证。
+RC2 在 README 所列设备上，通过 ADB 的 MAIN / LAUNCHER 入口完成 Muse → ChatGPT → Muse，每次均核对角色、两项设置及服务绑定。模拟长按电源键打开了两款助理的语音面板。自动化验证未覆盖提示文字、实体按键、手点图标或重启行为。在同一设备上，从屏幕底部边缘长按仍可唤起超级小爱，锁屏和解锁时均可使用唤醒词。超级小爱的电源键唤醒开关是否改变默认助理角色、关闭后是否恢复第三方映射，均未验证。
 
 ## 从源码构建
 
@@ -91,15 +91,15 @@ flowchart TD
 ./build.sh
 ```
 
-测试使用合成数据模拟命令，覆盖双方预检条件、异常、角色变化、双向、未绑定与恢复、其他助理和非主用户，无需手机。构建从 Maven Central 下载四个 AAR，按 deps.sha256 校验，提取 classes.jar。另从 Google Maven 获取 AndroidX annotation 1.3.0（仅编译）与 R8 8.7.18（运行 D8），同样核验摘要，不打入 APK。生成 AI-Toggle-unsigned.apk。复核解压内容时比较 classes.dex、AndroidManifest.xml、resources.arsc、res/drawable/icon.xml 和 assets/THIRD_PARTY_LICENSES。时间戳及签名会影响整包哈希。
+测试使用合成数据模拟命令，覆盖双方预检条件、异常、角色变化、双向、未绑定与恢复、其他助理和非主用户，无需手机。构建从 Maven Central 下载四个 AAR，按 deps.sha256 校验，提取 classes.jar。另从 Google Maven 获取 AndroidX annotation 1.3.0（仅编译）与 R8 8.7.18（运行 D8），同样核验摘要，不打入 APK。生成 Android-Assistant-Switcher-unsigned.apk。复核解压内容时比较 classes.dex、AndroidManifest.xml、resources.arsc、res/drawable/icon.xml 和 assets/THIRD_PARTY_LICENSES。时间戳及签名会影响整包哈希。
 
 自用安装需自行签名。以下命令假定 Build Tools 已加入 PATH，密钥保存在仓库外，密码按提示输入。首次生成后请安全备份，后续跳过第一行。
 
 ```sh
 keytool -genkeypair -alias toggle -keyalg RSA -keysize 3072 -validity 10000 -keystore "$HOME/ai-toggle.p12" -dname CN=PersonalToggle
-apksigner sign --ks "$HOME/ai-toggle.p12" --out AI-Toggle.apk AI-Toggle-unsigned.apk
-apksigner verify --verbose --print-certs AI-Toggle.apk
-shasum -a 256 AI-Toggle.apk
+apksigner sign --ks "$HOME/ai-toggle.p12" --out Android-Assistant-Switcher.apk Android-Assistant-Switcher-unsigned.apk
+apksigner verify --verbose --print-certs Android-Assistant-Switcher.apk
+shasum -a 256 Android-Assistant-Switcher.apk
 ```
 
 包名 io.jimmysong.aitoggle。自签版本无法直接覆盖其他签名的同包名安装。更换签名时先撤权，再卸载旧版、安装新版并重新授权。

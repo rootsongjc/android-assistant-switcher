@@ -4,15 +4,15 @@
 
 ## Verify the APK
 
-RC2 uses `io.jimmysong.aitoggle`. It can coexist with [RC1](https://github.com/rootsongjc/android-assistant-switcher/releases/tag/v1.1-rc1) (`io.github.rootsongjc.aitoggle`) but cannot update it in place. Grant Shizuku access separately to RC2. Both versions change the same system role.
+Version 1.1.0 keeps the [RC2](https://github.com/rootsongjc/android-assistant-switcher/releases/tag/v1.1-rc2) package `io.jimmysong.aitoggle` and signer, increasing versionCode from 3 to 4. These static checks support an in-place update. No upgrade was run. [RC1](https://github.com/rootsongjc/android-assistant-switcher/releases/tag/v1.1-rc1) uses a separate package and requires a fresh install of 1.1.0 with separate Shizuku authorization. Both apps control the same system role.
 
-APK SHA-256 `a113d7d8c143d28e54fee2b6230eb0ef888d362e26a7322d97fcfdfed4895fd7`
+APK SHA-256 `d10ad6ff7d11148d83203bebc1eb94fdd7ef244ca02412de581a8796d9986879`
 
-This is a prerelease. Save both files in one directory and use apksigner from Android SDK Build Tools. Install only if both checks pass and the signer certificate SHA-256 matches the fingerprint below.
+Save both files in one directory and use apksigner from Android SDK Build Tools. Install only if both checks pass and the signer certificate SHA-256 matches the fingerprint below.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-apksigner verify --verbose --print-certs AI-Toggle-1.1-rc2.apk
+apksigner verify --verbose --print-certs Android-Assistant-Switcher-1.1.0.apk
 ```
 
 `6cd818ff67f834354160ad2de76c768594e6d8a35817114b68b183658457965f`
@@ -82,7 +82,7 @@ All switchers share the same Android assistant role. Avoid running multiple swit
 
 ## Device test coverage
 
-On the device listed in the README, launching through ADB MAIN / LAUNCHER switched Muse → ChatGPT → Muse. Each switch confirmed the role, both settings and the voice service binding. Simulated power-button long presses opened both assistants’ voice panels. The automated checks did not cover toast text, physical button presses, manual icon taps or reboot behavior. On the same device, a long press on the bottom edge still invoked Super XiaoAI, and the wake word worked both while locked and unlocked. The effect of Super XiaoAI’s wake-up setting on the default role and on restoring third-party button mappings remains unverified.
+For RC2 on the device listed in the README, launching through ADB MAIN / LAUNCHER switched Muse → ChatGPT → Muse. Each switch confirmed the role, both settings and the voice service binding. Simulated power-button long presses opened both assistants’ voice panels. The automated checks did not cover toast text, physical button presses, manual icon taps or reboot behavior. On the same device, a long press on the bottom edge still invoked Super XiaoAI, and the wake word worked both while locked and unlocked. The effect of Super XiaoAI’s wake-up setting on the default role and on restoring third-party button mappings remains unverified.
 
 ## Build from source
 
@@ -95,15 +95,15 @@ Tested with macOS Bash, JDK 21 (Temurin 21.0.8), SDK Platform 35 rev 2, Build To
 
 Synthetic tests cover both directions, signer and service checks, exceptions, role changes, failed binding, recovery, other assistants and secondary users without a phone. The build verifies four Maven Central AARs against deps.sha256 and extracts classes.jar. Google Maven supplies checksum-verified AndroidX annotation 1.3.0 and R8 8.7.18 (D8) for build use only.
 
-Compare classes.dex, AndroidManifest.xml, resources.arsc, res/drawable/icon.xml and assets/THIRD_PARTY_LICENSES inside AI-Toggle-unsigned.apk. Timestamps and signing affect whole-file hashes.
+Compare classes.dex, AndroidManifest.xml, resources.arsc, res/drawable/icon.xml and assets/THIRD_PARTY_LICENSES inside Android-Assistant-Switcher-unsigned.apk. Timestamps and signing affect whole-file hashes.
 
 For personal builds, add Build Tools to PATH. Keep the key outside the repository, enter passwords interactively, back it up securely and skip key generation on later builds.
 
 ```sh
 keytool -genkeypair -alias toggle -keyalg RSA -keysize 3072 -validity 10000 -keystore "$HOME/ai-toggle.p12" -dname CN=PersonalToggle
-apksigner sign --ks "$HOME/ai-toggle.p12" --out AI-Toggle.apk AI-Toggle-unsigned.apk
-apksigner verify --verbose --print-certs AI-Toggle.apk
-shasum -a 256 AI-Toggle.apk
+apksigner sign --ks "$HOME/ai-toggle.p12" --out Android-Assistant-Switcher.apk Android-Assistant-Switcher-unsigned.apk
+apksigner verify --verbose --print-certs Android-Assistant-Switcher.apk
+shasum -a 256 Android-Assistant-Switcher.apk
 ```
 
 Package io.jimmysong.aitoggle requires a matching signer for updates. To change signers, revoke access, uninstall the old build, install the new one and authorize again.
