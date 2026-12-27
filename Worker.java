@@ -1,4 +1,4 @@
-package io.github.rootsongjc.aitoggle;
+package io.jimmysong.aitoggle;
 
 import android.os.*;
 import java.util.concurrent.atomic.AtomicBoolean;

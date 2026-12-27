@@ -2,24 +2,28 @@
 
 English · [简体中文](README.zh-CN.md)
 
-Tap **AI Toggle RC** on your home screen to switch the default Android assistant between ChatGPT and Muse. This independent project is unaffiliated with either vendor.
+Tap **AI Toggle RC2** on your home screen to switch the default Android assistant between ChatGPT and Muse. This independent project is unaffiliated with either vendor.
 
 ## Download and verify
 
-[v1.1-rc1](https://github.com/rootsongjc/android-assistant-switcher/releases/tag/v1.1-rc1) · [AI-Toggle-1.1-rc1.apk](https://github.com/rootsongjc/android-assistant-switcher/releases/download/v1.1-rc1/AI-Toggle-1.1-rc1.apk) · [SHA256SUMS](https://github.com/rootsongjc/android-assistant-switcher/releases/download/v1.1-rc1/SHA256SUMS)
+[v1.1-rc2](https://github.com/rootsongjc/android-assistant-switcher/releases/tag/v1.1-rc2) · [AI-Toggle-1.1-rc2.apk](https://github.com/rootsongjc/android-assistant-switcher/releases/download/v1.1-rc2/AI-Toggle-1.1-rc2.apk) · [SHA256SUMS](https://github.com/rootsongjc/android-assistant-switcher/releases/download/v1.1-rc2/SHA256SUMS)
+
+RC2 uses `io.jimmysong.aitoggle`. It can coexist with [RC1](https://github.com/rootsongjc/android-assistant-switcher/releases/tag/v1.1-rc1) (`io.github.rootsongjc.aitoggle`) but cannot update it in place. Grant Shizuku access separately to RC2. Both versions change the same system role.
+
+APK SHA-256 `a113d7d8c143d28e54fee2b6230eb0ef888d362e26a7322d97fcfdfed4895fd7`
 
 This is a prerelease. Save both files in one directory and use apksigner from Android SDK Build Tools. Install only if both checks pass and the signer certificate SHA-256 matches the fingerprint below.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-apksigner verify --verbose --print-certs AI-Toggle-1.1-rc1.apk
+apksigner verify --verbose --print-certs AI-Toggle-1.1-rc2.apk
 ```
 
 `6cd818ff67f834354160ad2de76c768594e6d8a35817114b68b183658457965f`
 
 ## Requirements and test coverage
 
-Android 15+ (API 35), primary user 0 only. On a Chinese Xiaomi Civi 5 Pro running HyperOS OS4.0.3.0.XOICNXM and Android 17, launching MAIN / LAUNCHER via ADB switched both ways. Simulated power-button long presses opened both voice panels. Microphone use stopped after dismissal. Other devices, manual icon taps, reboots and physical-button invocation of ChatGPT or Muse were not tested in that run.
+Android 15+ (API 35), primary user 0 only. On one Chinese Xiaomi Civi 5 Pro (HyperOS OS4.0.3.0.XOICNXM, Android 17), launching RC2 via ADB MAIN / LAUNCHER switched Muse → ChatGPT → Muse. The role, both settings and service binding matched each time. Simulated power-button long presses opened both voice panels. Jimmy also reported normal use. The automated run did not verify toast text, physical button presses, manual icon taps or reboot behavior. Other devices remain untested.
 
 Install both apps from trusted sources. In Settings, find the default digital assistant, note the original selection and select either app. Check the package, especially for Muse. Both apps must match the signing certificates below.
 
@@ -32,7 +36,7 @@ Install both apps from trusted sources. In Settings, find the default digital as
 
 1. Follow the [Shizuku guide](https://shizuku.rikka.app/guide/setup/) to pair and start Shizuku over wireless debugging on trusted Wi-Fi. Only shell UID 2000 works. Root mode is rejected. **Restart Shizuku after every reboot** and pair again if needed. Keep system protections enabled.
 2. Install the verified APK. Revoke any temporary permission to install unknown apps afterward. Investigate signature conflicts before proceeding.
-3. Tap AI Toggle RC. Shizuku grants broad shell access, so authorize only a trusted build. Tap again after granting access to switch. Manage denials and revoke access in Shizuku.
+3. Tap AI Toggle RC2. Shizuku grants broad shell access, so authorize only a trusted build. Tap again after granting access to switch. Manage denials and revoke access in Shizuku.
 4. Wait for the confirmation message and automatic return. The same process ignores taps for three seconds after completion. To launch ChatGPT or Muse on HyperOS, configure the power-button long press separately in gesture shortcuts to invoke the system assistant. Options vary by ROM. AI Toggle leaves button mappings unchanged.
 
 ## How it works
@@ -110,7 +114,7 @@ apksigner verify --verbose --print-certs AI-Toggle.apk
 shasum -a 256 AI-Toggle.apk
 ```
 
-Package io.github.rootsongjc.aitoggle requires a matching signer for updates. To change signers, revoke access, uninstall the old build, install the new one and authorize again.
+Package io.jimmysong.aitoggle requires a matching signer for updates. To change signers, revoke access, uninstall the old build, install the new one and authorize again.
 
 ## License
 

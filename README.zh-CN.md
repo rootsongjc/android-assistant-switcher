@@ -2,24 +2,28 @@
 
 [English](README.md) · 简体中文
 
-点击桌面上的 **AI Toggle RC**，在 ChatGPT 和 Muse 之间切换 Android 默认数字助理。本项目独立开发，与双方厂商无隶属关系。
+点击桌面上的 **AI Toggle RC2**，在 ChatGPT 和 Muse 之间切换 Android 默认数字助理。本项目独立开发，与双方厂商无隶属关系。
 
 ## 下载与校验
 
-[v1.1-rc1](https://github.com/rootsongjc/android-assistant-switcher/releases/tag/v1.1-rc1) · [AI-Toggle-1.1-rc1.apk](https://github.com/rootsongjc/android-assistant-switcher/releases/download/v1.1-rc1/AI-Toggle-1.1-rc1.apk) · [SHA256SUMS](https://github.com/rootsongjc/android-assistant-switcher/releases/download/v1.1-rc1/SHA256SUMS)
+[v1.1-rc2](https://github.com/rootsongjc/android-assistant-switcher/releases/tag/v1.1-rc2) · [AI-Toggle-1.1-rc2.apk](https://github.com/rootsongjc/android-assistant-switcher/releases/download/v1.1-rc2/AI-Toggle-1.1-rc2.apk) · [SHA256SUMS](https://github.com/rootsongjc/android-assistant-switcher/releases/download/v1.1-rc2/SHA256SUMS)
+
+RC2 使用新包名 `io.jimmysong.aitoggle`，可与 [RC1](https://github.com/rootsongjc/android-assistant-switcher/releases/tag/v1.1-rc1)（`io.github.rootsongjc.aitoggle`）并存，不能覆盖升级。请单独为 RC2 重新授予 Shizuku 权限。两版修改同一个系统角色。
+
+APK SHA-256 `a113d7d8c143d28e54fee2b6230eb0ef888d362e26a7322d97fcfdfed4895fd7`
 
 这是预发布版。把 APK 和校验文件放在同一目录，使用 Android SDK Build Tools 中的 apksigner 校验。仅在摘要和签名验证通过且签名证书 SHA-256 与下方指纹一致时安装。
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-apksigner verify --verbose --print-certs AI-Toggle-1.1-rc1.apk
+apksigner verify --verbose --print-certs AI-Toggle-1.1-rc2.apk
 ```
 
 `6cd818ff67f834354160ad2de76c768594e6d8a35817114b68b183658457965f`
 
 ## 安装前
 
-- 最低 Android 15（API 35），仅主用户 0。本候选仅在国行小米 Civi 5 Pro、HyperOS OS4.0.3.0.XOICNXM、Android 17 上通过 ADB 显式启动独立版 MAIN / LAUNCHER 实测 ChatGPT ↔ Muse 双向切换。模拟长按电源键可打开双方语音面板，退出后麦克风使用停止。该轮未测试其他设备、手点桌面图标、重启或用实体电源键唤起 ChatGPT 和 Muse。
+- 最低 Android 15（API 35），仅主用户 0。仅在国行 Xiaomi Civi 5 Pro（HyperOS OS4.0.3.0.XOICNXM、Android 17）通过 ADB 显式启动 RC2 的 MAIN / LAUNCHER，完成 Muse → ChatGPT → Muse。每次角色、两项设置和服务绑定均匹配，模拟长按电源键分别打开两款助理的语音面板。Jimmy 另行自测使用正常。自动化测试未核实提示文字、实体按键、手点图标或重启行为，未测试其他设备。
 - 先安装可信来源的双方应用，在系统设置搜索「默认数字助理」，记下原选项，手动选择其中之一。只支持下表的包和服务。名称是实测环境中的称呼，请核对实际安装包，尤其是 Muse。双方当前签名均须符合下列指纹。
 
 | 助理 | 包名 | 语音服务 |
@@ -31,7 +35,7 @@ apksigner verify --verbose --print-certs AI-Toggle-1.1-rc1.apk
 
 1. 按 [Shizuku 指南](https://shizuku.rikka.app/zh-hans/guide/setup/) 在可信 Wi-Fi 下通过开发者选项的无线调试配对并启动服务。仅支持 shell UID 2000，拒绝 root 模式。**重启后需要重新启动 Shizuku**，必要时重新配对。不要关闭系统安全保护。
 2. 打开已校验的 APK 安装。如临时允许安装未知应用，完成后撤销。遇签名冲突先核实来源。
-3. 点桌面「AI Toggle RC」，确认来源后自行决定是否授权。Shizuku 授权赋予广泛 shell 能力。首次授权成功后再点一次才切换。拒绝或撤权可在 Shizuku 的已授权应用中管理。
+3. 点桌面「AI Toggle RC2」，确认来源后自行决定是否授权。Shizuku 授权赋予广泛 shell 能力。首次授权成功后再点一次才切换。拒绝或撤权可在 Shizuku 的已授权应用中管理。
 4. 等待提示并自动返回。进程内操作结束后三秒内忽略重复点击。如需长按电源键唤起 ChatGPT 或 Muse，请在 HyperOS 的系统快捷手势中另行配置为调用系统助理，选项因 ROM 而异。本工具不改按键映射。
 
 ## 工作原理
@@ -105,7 +109,7 @@ apksigner verify --verbose --print-certs AI-Toggle.apk
 shasum -a 256 AI-Toggle.apk
 ```
 
-包名 io.github.rootsongjc.aitoggle。自签版本无法直接覆盖其他签名的同包名安装。更换签名时先撤权，再卸载旧版、安装新版并重新授权。
+包名 io.jimmysong.aitoggle。自签版本无法直接覆盖其他签名的同包名安装。更换签名时先撤权，再卸载旧版、安装新版并重新授权。
 
 ## 许可
 

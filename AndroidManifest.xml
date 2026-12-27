@@ -1,13 +1,13 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.rootsongjc.aitoggle" android:versionCode="2" android:versionName="1.1-rc1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.jimmysong.aitoggle" android:versionCode="3" android:versionName="1.1-rc2">
  <uses-sdk android:minSdkVersion="35" android:targetSdkVersion="35"/>
  <uses-permission android:name="moe.shizuku.manager.permission.API_V23"/>
  <queries>
   <package android:name="com.openai.chatgpt"/>
   <package android:name="com.facebook.aura"/>
  </queries>
- <application android:allowBackup="false" android:label="AI Toggle RC" android:icon="@drawable/icon" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+ <application android:allowBackup="false" android:label="AI Toggle RC2" android:icon="@drawable/icon" android:theme="@android:style/Theme.Translucent.NoTitleBar">
   <meta-data android:name="moe.shizuku.client.V3_SUPPORT" android:value="true"/>
-  <provider android:name="rikka.shizuku.ShizukuProvider" android:authorities="io.github.rootsongjc.aitoggle.shizuku" android:enabled="true" android:exported="true" android:multiprocess="false" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"/>
+  <provider android:name="rikka.shizuku.ShizukuProvider" android:authorities="io.jimmysong.aitoggle.shizuku" android:enabled="true" android:exported="true" android:multiprocess="false" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"/>
   <activity android:name=".Main" android:exported="true" android:permission="android.permission.MANAGE_ACTIVITY_TASKS" android:excludeFromRecents="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden">
    <intent-filter>
     <action android:name="android.intent.action.MAIN"/>

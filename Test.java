@@ -1,4 +1,4 @@
-package io.github.rootsongjc.aitoggle;
+package io.jimmysong.aitoggle;
 import java.util.*;
 
 class Test extends Switch {
