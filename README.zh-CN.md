@@ -19,7 +19,7 @@ apksigner verify --verbose --print-certs AI-Toggle-1.1-rc1.apk
 
 ## 安装前
 
-- 最低 Android 15（API 35），仅主用户 0。本候选仅在国行小米 Civi 5 Pro、HyperOS OS4.0.3.0.XOICNXM、Android 17 上通过 ADB 显式启动独立版 MAIN / LAUNCHER 实测 ChatGPT ↔ Muse 双向切换。模拟长按电源键可打开双方语音面板，退出后麦克风使用停止。其他设备、手点桌面图标、重启和实体按键未测。
+- 最低 Android 15（API 35），仅主用户 0。本候选仅在国行小米 Civi 5 Pro、HyperOS OS4.0.3.0.XOICNXM、Android 17 上通过 ADB 显式启动独立版 MAIN / LAUNCHER 实测 ChatGPT ↔ Muse 双向切换。模拟长按电源键可打开双方语音面板，退出后麦克风使用停止。该轮未测试其他设备、手点桌面图标、重启或用实体电源键唤起 ChatGPT 和 Muse。
 - 先安装可信来源的双方应用，在系统设置搜索「默认数字助理」，记下原选项，手动选择其中之一。只支持下表的包和服务。名称是实测环境中的称呼，请核对实际安装包，尤其是 Muse。双方当前签名均须符合下列指纹。
 
 | 助理 | 包名 | 语音服务 |
@@ -32,7 +32,7 @@ apksigner verify --verbose --print-certs AI-Toggle-1.1-rc1.apk
 1. 按 [Shizuku 指南](https://shizuku.rikka.app/zh-hans/guide/setup/) 在可信 Wi-Fi 下通过开发者选项的无线调试配对并启动服务。仅支持 shell UID 2000，拒绝 root 模式。**重启后需要重新启动 Shizuku**，必要时重新配对。不要关闭系统安全保护。
 2. 打开已校验的 APK 安装。如临时允许安装未知应用，完成后撤销。遇签名冲突先核实来源。
 3. 点桌面「AI Toggle RC」，确认来源后自行决定是否授权。Shizuku 授权赋予广泛 shell 能力。首次授权成功后再点一次才切换。拒绝或撤权可在 Shizuku 的已授权应用中管理。
-4. 等待提示并自动返回。进程内操作结束后三秒内忽略重复点击。HyperOS 长按电源键需要另行在系统快捷手势中配置为调用系统助理，选项因 ROM 而异。本工具不改按键映射。
+4. 等待提示并自动返回。进程内操作结束后三秒内忽略重复点击。如需长按电源键唤起 ChatGPT 或 Muse，请在 HyperOS 的系统快捷手势中另行配置为调用系统助理，选项因 ROM 而异。本工具不改按键映射。
 
 ## 工作原理
 
@@ -58,23 +58,30 @@ flowchart TD
     L --> M["唤起当前助理"]
 ```
 
-## 权限、失败与回滚
+## 权限与切换失败
 
 仅申请 Shizuku API_V23，无网络权限或开机广播。桌面入口要求调用方持有 MANAGE_ACTIVITY_TASKS，只处理无数据的 MAIN / LAUNCHER，第三方桌面可能无法启动。Provider 受 INTERACT_ACROSS_USERS_FULL 保护。非守护服务仅执行一次固定切换操作，最长约 30 秒。
 
 只在当前主用户的 ASSISTANT 角色恰为表中一方时请求切换。写入前通过应用侧 PackageManager 查询双方当前用户的 VoiceInteractionService，各须唯一可解析，包与完整类名匹配、已安装启用、未挂起、服务已导出、要求 android.permission.BIND_VOICE_INTERACTION，元数据 XML 根为 voice-interaction-service。查询异常或角色复查变化则停止。另核对双方唯一当前签名证书的 SHA-256，仍不保证服务可正常绑定，也无法排除检查后发生变化。写入后核对角色、assistant、voice_interaction_service 和语音服务绑定。ROM 输出格式或应用升级可能使核验失败。**超时或未确认时角色可能已经改变**，请先查看系统设置，避免盲目重试。
 
-恢复时在系统默认数字助理中手动选回原应用，再撤销 Shizuku 授权并卸载本工具。卸载不会自动还原角色。如不再需要无线调试，可关闭并移除配对。
+如果不再使用 AI Toggle，可撤销其 Shizuku 授权并卸载。如不再需要无线调试，可关闭并移除配对。
 
 ## 安装影响与恢复超级小爱
+
+**只想恢复电源键唤起超级小爱**，请打开超级小爱 →「唤醒方式」，重新开启「电源键唤醒」。长按电源键 0.5 秒后松手，确认超级小爱是否出现。Jimmy 在国行 Xiaomi Civi 5 Pro、HyperOS 4 上实测成功，无需先改默认数字助理、卸载 AI Toggle 或执行 ADB 命令。其他机型和系统版本可能不同。
+
+**只有也想把系统默认助理改回超级小爱时**，才需在系统「默认数字助理」或小米「语音助手」设置页选回超级小爱。菜单名称可能因系统版本而异。此次测试未确认开关是否会改变默认助理角色，也未确认关闭后是否会恢复第三方快捷映射。
+
+### 安装与权限
 
 安装 AI Toggle 会增加桌面图标。授予 Shizuku 权限后，应用可使用广泛的 shell 能力。这两步都不会更改默认助理或电源键。授权后再次点击才会请求切换，且仅在 ChatGPT 和 Muse 之间切换。若当前默认助理是超级小爱，应用会提示「当前助理不是 Muse 或 ChatGPT，未切换」，不会写入。要开始双向切换，请先手动选中其中一款。
 
 不同切换工具共用系统默认助理角色，请避免同时操作多个工具或修改系统设置。重启后需重新启动 Shizuku。AI Toggle 不读取屏幕内容，也不录音。请另行检查被唤起助理自身的麦克风和上下文访问权限。
 
-1. 在系统「默认数字助理」或小米「语音助手」设置页选回超级小爱。菜单名称可能因系统版本而异。
-2. 如果单独改过 HyperOS 电源键，请在系统快捷手势中恢复原动作。修改前可用 `adb shell settings --user 0 get system long_press_power_key` 记录原值。仅这台实测手机已知原值对应的恢复命令是 `adb shell settings --user 0 put system long_press_power_key launch_voice_assistant`。其他设备请按各自备份恢复，勿照搬或覆盖全局设置。
-3. 如果改过应用的后台弹窗权限，请逐个恢复原值。撤销 Shizuku 授权或卸载 AI Toggle 都不会自动还原系统配置。
+### 其他设置的恢复
+
+- 如需恢复其他电源键动作，请在 HyperOS 系统快捷手势中选择原动作。修改前可用 `adb shell settings --user 0 get system long_press_power_key` 记录原值。仅这台实测手机已知原值对应的恢复命令是 `adb shell settings --user 0 put system long_press_power_key launch_voice_assistant`。其他设备请按各自备份恢复，勿照搬或覆盖全局设置。
+- 如果改过应用的后台弹窗权限，请逐个恢复原值。撤销 Shizuku 授权或卸载 AI Toggle 都不会自动还原系统配置。
 
 Jimmy 在这台 Civi 5 Pro 上实测，长按屏幕底部边缘仍可唤起超级小爱，锁屏和日常解锁使用时唤醒词均可用。该结果仅覆盖这台手机当前系统上的上述入口，其他版本和功能未验证。
 
@@ -98,7 +105,7 @@ apksigner verify --verbose --print-certs AI-Toggle.apk
 shasum -a 256 AI-Toggle.apk
 ```
 
-包名 io.github.rootsongjc.aitoggle。自签版本无法直接覆盖其他签名的同包名安装。更换签名时先恢复并撤权，再卸载旧版、安装新版并重新授权。
+包名 io.github.rootsongjc.aitoggle。自签版本无法直接覆盖其他签名的同包名安装。更换签名时先撤权，再卸载旧版、安装新版并重新授权。
 
 ## 许可
 

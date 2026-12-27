@@ -19,7 +19,7 @@ apksigner verify --verbose --print-certs AI-Toggle-1.1-rc1.apk
 
 ## Requirements and test coverage
 
-Android 15+ (API 35), primary user 0 only. On a Chinese Xiaomi Civi 5 Pro running HyperOS OS4.0.3.0.XOICNXM and Android 17, launching MAIN / LAUNCHER via ADB switched both ways. Simulated power-button long presses opened both voice panels. Microphone use stopped after dismissal. Other devices, manual icon taps, reboots and physical buttons remain untested.
+Android 15+ (API 35), primary user 0 only. On a Chinese Xiaomi Civi 5 Pro running HyperOS OS4.0.3.0.XOICNXM and Android 17, launching MAIN / LAUNCHER via ADB switched both ways. Simulated power-button long presses opened both voice panels. Microphone use stopped after dismissal. Other devices, manual icon taps, reboots and physical-button invocation of ChatGPT or Muse were not tested in that run.
 
 Install both apps from trusted sources. In Settings, find the default digital assistant, note the original selection and select either app. Check the package, especially for Muse. Both apps must match the signing certificates below.
 
@@ -33,7 +33,7 @@ Install both apps from trusted sources. In Settings, find the default digital as
 1. Follow the [Shizuku guide](https://shizuku.rikka.app/guide/setup/) to pair and start Shizuku over wireless debugging on trusted Wi-Fi. Only shell UID 2000 works. Root mode is rejected. **Restart Shizuku after every reboot** and pair again if needed. Keep system protections enabled.
 2. Install the verified APK. Revoke any temporary permission to install unknown apps afterward. Investigate signature conflicts before proceeding.
 3. Tap AI Toggle RC. Shizuku grants broad shell access, so authorize only a trusted build. Tap again after granting access to switch. Manage denials and revoke access in Shizuku.
-4. Wait for the confirmation message and automatic return. The same process ignores taps for three seconds after completion. On HyperOS, configure the power-button long press separately in gesture shortcuts to invoke the system assistant. Options vary by ROM. AI Toggle leaves button mappings unchanged.
+4. Wait for the confirmation message and automatic return. The same process ignores taps for three seconds after completion. To launch ChatGPT or Muse on HyperOS, configure the power-button long press separately in gesture shortcuts to invoke the system assistant. Options vary by ROM. AI Toggle leaves button mappings unchanged.
 
 ## How it works
 
@@ -59,7 +59,7 @@ flowchart TD
     L --> M["Invoke current assistant"]
 ```
 
-## Permissions and recovery
+## Permissions and failed switches
 
 The app requests only Shizuku API_V23, with no network permission or boot receiver. The launcher must hold MANAGE_ACTIVITY_TASKS and send MAIN / LAUNCHER without data. Some third-party launchers may fail. INTERACT_ACROSS_USERS_FULL protects the provider. The non-daemon service accepts one fixed operation and exits within about 30 seconds.
 
@@ -67,17 +67,24 @@ The current ASSISTANT role must belong to one of the two apps. Before writing, A
 
 After writing, it checks the role, assistant, voice_interaction_service and live binding. ROM output changes or app updates can break verification. **A timeout or missing confirmation may still mean the role changed.** Check Settings before retrying.
 
-To roll back, select the original assistant in Settings, revoke Shizuku access and uninstall AI Toggle. Uninstalling alone does not restore the role. Disable wireless debugging and remove pairing if no longer needed.
+If you stop using AI Toggle, you can revoke its Shizuku access and uninstall it. Disable wireless debugging and remove pairing if no longer needed.
 
 ## Installation effects and restoring Super XiaoAI
+
+**To bring back Super XiaoAI on the power button only**, open Super XiaoAI → Wake-up methods → Power button wake-up and turn it back on. Hold the power button for 0.5 seconds, then release it to verify that Super XiaoAI opens. Jimmy verified this on a Chinese Xiaomi Civi 5 Pro running HyperOS 4. There was no need to change the default digital assistant first, uninstall AI Toggle or run ADB commands. Other models and builds may differ.
+
+**Only if you also want Super XiaoAI as the system default**, select it in the default digital assistant settings or Xiaomi’s voice assistant settings. Menu names vary by ROM. The power-button test did not establish whether the toggle changes the assistant role or whether turning it off restores a third-party shortcut.
+
+### Installation and permissions
 
 Installing AI Toggle adds a launcher icon. Granting Shizuku access gives it broad shell privileges. Neither step changes the default assistant or power shortcut. Each subsequent tap requests a switch between ChatGPT and Muse only. If Super XiaoAI is the default, the authorized switcher reports that the current assistant is neither Muse nor ChatGPT and makes no change. To start switching, first select one of the two manually.
 
 All switchers share the same Android assistant role. Avoid running multiple switchers or changing Settings at the same time. Restart Shizuku after reboot. AI Toggle does not read screen contents or record audio. Check the invoked assistant’s own microphone and context permissions separately.
 
-1. Select Super XiaoAI in the system default digital assistant settings or Xiaomi’s voice assistant settings. Menu names vary by ROM.
-2. If you separately changed the HyperOS power-button shortcut, restore its previous action in gesture shortcuts. Before changing it, record the output of `adb shell settings --user 0 get system long_press_power_key`. Only on the tested phone, the known original command was `adb shell settings --user 0 put system long_press_power_key launch_voice_assistant`. On other devices restore your own saved value. Do not copy this value across devices or overwrite global settings.
-3. Restore any app-specific background pop-up permissions you changed to their previous values. Revoking Shizuku access or uninstalling AI Toggle does not undo system settings.
+### Other settings you may have changed
+
+- To restore a different previous power-button action, use HyperOS gesture shortcuts. Before changing it, record the output of `adb shell settings --user 0 get system long_press_power_key`. Only on the tested phone, the known original command was `adb shell settings --user 0 put system long_press_power_key launch_voice_assistant`. On other devices restore your own saved value. Do not copy this value across devices or overwrite global settings.
+- Restore any app-specific background pop-up permissions you changed to their previous values. Revoking Shizuku access or uninstalling AI Toggle does not undo system settings.
 
 On the tested Civi 5 Pro, Jimmy could still invoke Super XiaoAI by long-pressing the bottom edge of the screen and using its wake word both while locked and during normal unlocked use. This observation covers only those entry points on that build.
 
@@ -103,7 +110,7 @@ apksigner verify --verbose --print-certs AI-Toggle.apk
 shasum -a 256 AI-Toggle.apk
 ```
 
-Package io.github.rootsongjc.aitoggle requires a matching signer for updates. To change signers, restore the original assistant, revoke access, uninstall the old build, install the new one and authorize again.
+Package io.github.rootsongjc.aitoggle requires a matching signer for updates. To change signers, revoke access, uninstall the old build, install the new one and authorize again.
 
 ## License
 
