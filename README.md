@@ -43,6 +43,22 @@ Install both apps from trusted sources. In Settings, find the default digital as
 
 HyperOS handles the power-button shortcut and invokes the configured assistant. AI Toggle does not handle the key or read screen contents.
 
+```mermaid
+flowchart TD
+    A["Tap AI Toggle"] --> B{"Shizuku authorized?"}
+    B -->|No| C["Grant access and tap again"]
+    C --> A
+    B -->|Yes| D["Read current assistant"]
+    D --> E{"Supported role, both signers and services valid?"}
+    E -->|No| F["Stop without writing"]
+    E -->|Yes| G["Recheck role and request switch if unchanged"]
+    G --> H{"Role, settings and binding confirmed?"}
+    H -->|Yes| I["Done"]
+    H -->|No| J["Check Settings and restore if needed"]
+    K["Long press power key"] --> L["HyperOS shortcut configured separately"]
+    L --> M["Invoke current assistant"]
+```
+
 ## Permissions and recovery
 
 The app requests only Shizuku API_V23, with no network permission or boot receiver. The launcher must hold MANAGE_ACTIVITY_TASKS and send MAIN / LAUNCHER without data. Some third-party launchers may fail. INTERACT_ACROSS_USERS_FULL protects the provider. The non-daemon service accepts one fixed operation and exits within about 30 seconds.

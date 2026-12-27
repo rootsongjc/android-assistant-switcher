@@ -42,6 +42,22 @@ apksigner verify --verbose --print-certs AI-Toggle-1.1-rc1.apk
 
 HyperOS 负责响应电源键快捷手势并唤起已配置的助理。AI Toggle 不接管按键，也不读取屏幕内容。
 
+```mermaid
+flowchart TD
+    A["点击 AI Toggle"] --> B{"已获 Shizuku 授权？"}
+    B -->|否| C["授权后再次点击"]
+    C --> A
+    B -->|是| D["读取当前助理"]
+    D --> E{"角色受支持且双方签名和服务匹配？"}
+    E -->|否| F["停止，不写入"]
+    E -->|是| G["复查角色，未变才请求切换"]
+    G --> H{"角色、设置和绑定均已确认？"}
+    H -->|是| I["完成"]
+    H -->|否| J["检查系统设置，必要时手动恢复"]
+    K["长按电源键"] --> L["由 HyperOS 另行配置的快捷手势处理"]
+    L --> M["唤起当前助理"]
+```
+
 ## 权限、失败与回滚
 
 仅申请 Shizuku API_V23，无网络权限或开机广播。桌面入口要求调用方持有 MANAGE_ACTIVITY_TASKS，只处理无数据的 MAIN / LAUNCHER，第三方桌面可能无法启动。Provider 受 INTERACT_ACROSS_USERS_FULL 保护。非守护服务仅执行一次固定切换操作，最长约 30 秒。
