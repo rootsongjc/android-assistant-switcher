@@ -35,6 +35,14 @@ Install both apps from trusted sources. In Settings, find the default digital as
 3. Tap AI Toggle RC. Shizuku grants broad shell access, so authorize only a trusted build. Tap again after granting access to switch. Manage denials and revoke access in Shizuku.
 4. Wait for the confirmation message and automatic return. The same process ignores taps for three seconds after completion. On HyperOS, configure the power-button long press separately in gesture shortcuts to invoke the system assistant. Options vary by ROM. AI Toggle leaves button mappings unchanged.
 
+## How it works
+
+1. Tap the icon. If Shizuku asks for permission, grant it and tap again. A short-lived service running as Android shell reads the default assistant role for user 0.
+2. If ChatGPT or Muse holds the role, AI Toggle checks both apps’ signing certificates and voice services. It reads the role again and stops if the checks fail or the holder changed.
+3. The service asks Android to assign the role to the other app. It verifies the role, both assistant settings and the active voice service binding. If confirmation fails, check Settings and restore the previous assistant manually if needed. There is no automatic rollback.
+
+HyperOS handles the power-button shortcut and invokes the configured assistant. AI Toggle does not handle the key or read screen contents.
+
 ## Permissions and recovery
 
 The app requests only Shizuku API_V23, with no network permission or boot receiver. The launcher must hold MANAGE_ACTIVITY_TASKS and send MAIN / LAUNCHER without data. Some third-party launchers may fail. INTERACT_ACROSS_USERS_FULL protects the provider. The non-daemon service accepts one fixed operation and exits within about 30 seconds.

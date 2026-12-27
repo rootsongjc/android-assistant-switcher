@@ -34,6 +34,14 @@ apksigner verify --verbose --print-certs AI-Toggle-1.1-rc1.apk
 3. 点桌面「AI Toggle RC」，确认来源后自行决定是否授权。Shizuku 授权赋予广泛 shell 能力。首次授权成功后再点一次才切换。拒绝或撤权可在 Shizuku 的已授权应用中管理。
 4. 等待提示并自动返回。进程内操作结束后三秒内忽略重复点击。HyperOS 长按电源键需要另行在系统快捷手势中配置为调用系统助理，选项因 ROM 而异。本工具不改按键映射。
 
+## 工作原理
+
+1. 点击图标。如果 Shizuku 请求授权，请本人确认后再点一次。短时运行的服务以 Android shell 身份读取主用户 0 的默认数字助理角色。
+2. 只有当前助理是 ChatGPT 或 Muse 时，AI Toggle 才会核对双方的签名证书和语音服务，再次读取角色。核验失败或角色持有者发生变化时停止切换。
+3. 服务请求 Android 将角色交给另一款应用，再复核角色、两项助理设置和语音服务的实际绑定状态。若无法确认结果，请在系统设置中核对，必要时手动选回原助理。应用不会自动回滚。
+
+HyperOS 负责响应电源键快捷手势并唤起已配置的助理。AI Toggle 不接管按键，也不读取屏幕内容。
+
 ## 权限、失败与回滚
 
 仅申请 Shizuku API_V23，无网络权限或开机广播。桌面入口要求调用方持有 MANAGE_ACTIVITY_TASKS，只处理无数据的 MAIN / LAUNCHER，第三方桌面可能无法启动。Provider 受 INTERACT_ACROSS_USERS_FULL 保护。非守护服务仅执行一次固定切换操作，最长约 30 秒。
